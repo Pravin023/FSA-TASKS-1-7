@@ -1,0 +1,203 @@
+/* ─── Google Font ─── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── Body ─── */
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #e0e6f0;
+    overflow: hidden;
+}
+
+/* Animated background blobs */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: floatBlob 8s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #a855f7, #6366f1);
+    top: -120px;
+    left: -120px;
+}
+
+body::after {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #ec4899, #f43f5e);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -4s;
+}
+
+@keyframes floatBlob {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(40px, 30px) scale(1.08);
+    }
+}
+
+/* ─── Card ─── */
+div {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    width: 420px;
+    padding: 44px 40px 36px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ─── Heading ─── */
+h1 {
+    text-align: center;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    background: linear-gradient(90deg, #a78bfa, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    text-shadow: none;
+}
+
+/* ─── Label ─── */
+label,
+lable {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+    text-shadow: none;
+}
+
+/* ─── Input Fields ─── */
+input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    color: #e0e6f0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(165, 180, 252, 0.3);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input::placeholder {
+    color: rgba(165, 180, 252, 0.45);
+    font-size: 0.88rem;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7) sepia(1) hue-rotate(220deg);
+    cursor: pointer;
+}
+
+/* ─── Form field wrapper (label+input pairs) ─── */
+br {
+    display: none;
+}
+
+/* hide raw <br> tags */
+
+/* ─── Register Button ─── */
+button {
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, background-position 0.4s;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.45);
+}
+
+button:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(168, 85, 247, 0.55);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 3px 12px rgba(168, 85, 247, 0.35);
+}
+
+/* ─── Result / Message ─── */
+#result {
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    min-height: 20px;
+    color: #86efac;
+    text-shadow: none;
+    letter-spacing: 0.02em;
+}
